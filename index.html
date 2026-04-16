@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Russian Directors - EGE English B2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fef9f3 0%, #f5ebe0 100%);
+            min-height: 100vh;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🎬';
+            position: absolute;
+            font-size: 18rem;
+            opacity: 0.08;
+            top: -30px;
+            right: 30px;
+            transform: rotate(20deg);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.6rem;
+            opacity: 0.95;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .progress-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #4a5568;
+        }
+
+        .progress-score {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #8b5cf6;
+        }
+
+        .progress-track {
+            background: #e2e8f0;
+            border-radius: 15px;
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .activity-nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            color: #4a5568;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .activity-section {
+            display: none;
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .activity-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .activity-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .activity-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .activity-instruction {
+            color: #4a5568;
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        /* Activity 1 - Reading */
+        .reading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .director-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 3px solid #e9d5ff;
+            transition: all 0.4s ease;
+        }
+
+        .director-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.25);
+            border-color: #8b5cf6;
+        }
+
+        .director-image-container {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .director-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .director-info {
+            padding: 30px;
+        }
+
+        .director-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .director-icon {
+            font-size: 2rem;
+        }
+
+        .director-text {
+            color: #4a5568;
+            font-size: 1.25rem;
+            line-height: 1.9;
+            margin-top: 15px;
+        }
+
+        .questions-section {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 25px;
+            padding: 40px;
+            border: 3px solid #e9d5ff;
+        }
+
+        .question-item {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .question-item:hover {
+            border-color: #8b5cf6;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .question-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 18px 22px;
+            border: 3px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-align: left;
+            font-size: 1.15rem;
+            color: #4a5568;
+        }
+
+        .option-btn:hover {
+            border-color: #8b5cf6;
+            background: #faf5ff;
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .option-btn.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Activity 2 - Vocabulary */
+        .vocab-game-container {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 20px;
+            padding: 35px;
+            border: 3px solid #e9d5ff;
+            margin-bottom: 30px;
+        }
+
+        .word-pairs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .word-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .word-card {
+            background: white;
+            padding: 22px 28px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 3px solid #e9d5ff;
+            transition: all 0.3s ease;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word-card:hover {
+            border-color: #8b5cf6;
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+        }
+
+        .word-card.selected {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+        }
+
+        .word-card.matched {
+            border-color: #10b981;
+            background: #d1fae5;
+            color: #065f46;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .word-card.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Activity 3 - Grammar */
+        .grammar-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 25px;
+        }
+
+        .grammar-card {
+            background: white;
+            border: 3px solid #e9d5ff;
+            border-radius: 18px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .grammar-card:hover {
+            border-color: #8b5cf6;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .grammar-sentence {
+            font-size: 1.3rem;
+            line-height: 2.2;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .grammar-gap {
+            display: inline-block;
+            min-width: 180px;
+            border-bottom: 3px solid #8b5cf6;
+            padding: 8px 15px;
+            text-align: center;
+            font-weight: 700;
+            color: #8b5cf6;
+            background: #faf5ff;
+            border-radius: 8px;
+        }
+
+        .grammar-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .grammar-input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .grammar-input.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .grammar-input.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Activity 4 - Speaking */
+        .speaking-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .director-select-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .director-select-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .director-select-card.selected {
+            border-color: #8b5cf6;
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .director-select-image-container {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .director-select-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .director-select-info {
+            padding: 20px;
+        }
+
+        .director-select-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .director-select-work {
+            color: #8b5cf6;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .speaking-prompt {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 20px;
+            padding: 35px;
+            border: 3px solid #e9d5ff;
+        }
+
+        .speaking-prompt h3 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .speaking-points {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .speaking-points li {
+            padding: 15px 0;
+            color: #4a5568;
+            border-bottom: 2px solid #e9d5ff;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1.2rem;
+        }
+
+        .speaking-points li:last-child {
+            border-bottom: none;
+        }
+
+        .speaking-points li::before {
+            content: "🎬";
+            margin-right: 8px;
+        }
+
+        .record-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .record-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .record-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .record-btn.recording {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .recording-timer {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #8b5cf6;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+
+        .audio-visualizer {
+            display: flex;
+            gap: 5px;
+            height: 40px;
+            align-items: flex-end;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .audio-bar {
+            width: 8px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            border-radius: 5px;
+            animation: visualize 0.5s ease infinite;
+        }
+
+        @keyframes visualize {
+            0%, 100% { height: 8px; }
+            50% { height: 35px; }
+        }
+
+        .audio-bar:nth-child(2) { animation-delay: 0.1s; }
+        .audio-bar:nth-child(3) { animation-delay: 0.2s; }
+        .audio-bar:nth-child(4) { animation-delay: 0.3s; }
+        .audio-bar:nth-child(5) { animation-delay: 0.4s; }
+        .audio-bar:nth-child(6) { animation-delay: 0.3s; }
+        .audio-bar:nth-child(7) { animation-delay: 0.2s; }
+        .audio-bar:nth-child(8) { animation-delay: 0.1s; }
+
+        /* Activity 5 - Writing */
+        .writing-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .writing-prompt {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 20px;
+            padding: 35px;
+            border: 3px solid #e9d5ff;
+        }
+
+        .writing-prompt h3 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .writing-requirements {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .writing-requirements h4 {
+            color: #6b21a8;
+            margin-bottom: 15px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .writing-requirements ul {
+            color: #4a5568;
+            padding-left: 25px;
+        }
+
+        .writing-requirements li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            font-size: 1.15rem;
+        }
+
+        .word-counter {
+            text-align: right;
+            color: #4a5568;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        .word-counter.warning {
+            color: #ef4444;
+        }
+
+        .word-counter.good {
+            color: #10b981;
+        }
+
+        .writing-textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 25px;
+            border: 3px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            line-height: 1.9;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .writing-textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.5);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: #8b5cf6;
+            border: 3px solid #8b5cf6;
+        }
+
+        .action-btn.secondary:hover {
+            background: #faf5ff;
+        }
+
+        /* Feedback */
+        .feedback {
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            font-weight: 700;
+            display: none;
+            font-size: 1.25rem;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 3px solid #10b981;
+            display: block;
+        }
+
+        .feedback.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 3px solid #ef4444;
+            display: block;
+        }
+
+        .feedback.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 3px solid #3b82f6;
+            display: block;
+        }
+
+        /* Results Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-icon {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 4.5rem;
+            color: white;
+            animation: bounce 0.6s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .modal-score {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 25px 0;
+        }
+
+        .modal-message {
+            color: #4a5568;
+            font-size: 1.35rem;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .modal-stat {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #e9d5ff;
+        }
+
+        .modal-stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #8b5cf6;
+        }
+
+        .modal-stat-label {
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .restart-btn {
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.5);
+        }
+
+        .hint-box {
+            background: #fffbeb;
+            border: 3px solid #fbbf24;
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-top: 20px;
+            color: #92400e;
+            font-size: 1.15rem;
+        }
+
+        .hint-box strong {
+            color: #b45309;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            header p {
+                font-size: 1.3rem;
+            }
+
+            .activity-title {
+                font-size: 1.8rem;
+            }
+
+            .activity-instruction {
+                font-size: 1.15rem;
+            }
+
+            .word-pairs {
+                grid-template-columns: 1fr;
+            }
+
+            .grammar-container {
+                grid-template-columns: 1fr;
+            }
+
+            .question-options {
+                grid-template-columns: 1fr;
+            }
+
+            .writing-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .director-image-container {
+                height: 300px;
+            }
+
+            .activity-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Famous Russian Directors</h1>
+            <p>EGE English Preparation • Level B2 • Interactive Lesson</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-header">
+                <span class="progress-title">📈 Lesson Progress</span>
+                <span class="progress-score">Score: <span id="totalScore">0</span>/100</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="activity-nav">
+            <button class="nav-btn active" data-activity="1">1️⃣ Reading</button>
+            <button class="nav-btn" data-activity="2">2️⃣ Vocabulary</button>
+            <button class="nav-btn" data-activity="3">3️⃣ Grammar</button>
+            <button class="nav-btn" data-activity="4">4️⃣ Speaking</button>
+            <button class="nav-btn" data-activity="5">5️⃣ Writing</button>
+        </div>
+
+        <!-- Activity 1: Reading Comprehension -->
+        <div class="activity-section active" id="activity1">
+            <h2 class="activity-title">
+                <span class="activity-icon">📖</span>
+                Reading Comprehension
+            </h2>
+            <p class="activity-instruction">
+                Read the texts about six famous Russian directors carefully. Study their biographies and famous works. Then answer the questions below by selecting the correct option.
+            </p>
+
+            <div class="reading-grid">
+                <div class="director-card">
+                    <div class="director-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/134483a3b-740b-4f2b-928f-602f280aba52.png" alt="Sergei Eisenstein" class="director-image">
+                    </div>
+                    <div class="director-info">
+                        <h3 class="director-name">
+                            <span class="director-icon">🎞</span>
+                            Sergei Eisenstein
+                        </h3>
+                        <p class="director-text">Eisenstein was a Soviet pioneer of film editing and montage. His legendary movie Battleship Potemkin changed the history of cinema. He developed revolutionary techniques that are still used by filmmakers today.</p>
+                    </div>
+                </div>
+
+                <div class="director-card">
+                    <div class="director-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/168330b65-0d15-4c5f-bfbe-5bb4ae2d8888.png" alt="Andrei Tarkovsky" class="director-image">
+                    </div>
+                    <div class="director-info">
+                        <h3 class="director-name">
+                            <span class="director-icon">🎡</span>
+                            Andrei Tarkovsky
+                        </h3>
+                        <p class="director-text">Tarkovsky created slow, philosophical films with deep meaning. His best-known works include Andrei Rublev and Stalker. His movies explore themes of spirituality, memory, and human existence.</p>
+                    </div>
+                </div>
+
+                <div class="director-card">
+                    <div class="director-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/1208418fa-fd9d-459b-a378-d9abb789658b.png" alt="Eldar Ryazanov" class="director-image">
+                    </div>
+                    <div class="director-info">
+                        <h3 class="director-name">
+                            <span class="director-icon">😂</span>
+                            Eldar Ryazanov
+                        </h3>
+                        <p class="director-text">Ryazanov made classic Soviet comedies loved by generations. His most famous films are The Irony of Fate and Office Romance. His New Year's comedy is still watched by millions every year.</p>
+                    </div>
+                </div>
+
+                <div class="director-card">
+                    <div class="director-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/150348c02-fafb-4661-bde0-e44a1cfd3ee3.png" alt="Leonid Gaidai" class="director-image">
+                    </div>
+                    <div class="director-info">
+                        <h3 class="director-name">
+                            <span class="director-icon">💎</span>
+                            Leonid Gaidai
+                        </h3>
+                        <p class="director-text">Gaidai directed many hilarious comedies like Operation Y and The Diamond Arm. His films are full of iconic characters and jokes. Many quotes from his movies have become part of Russian culture.</p>
+                    </div>
+                </div>
+
+                <div class="director-card">
+                    <div class="director-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/15b6992a6-33a3-493d-a0fd-78174fbde176.png" alt="Nikita Mikhalkov" class="director-image">
+                    </div>
+                    <div class="director-info">
+                        <h3 class="director-name">
+                            <span class="director-icon">🔥</span>
+                            Nikita Mikhalkov
+                        </h3>
+                        <p class="director-text">Mikhalkov is both a director and actor. His film Burnt by the Sun won an Academy Award for Best Foreign Language Film. He comes from a famous artistic family and continues to work in cinema today.</p>
+                    </div>
+                </div>
+
+                <div class="director-card">
+                    <div class="director-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/117f785d4-a569-4094-8d23-5a17c82623e8.png" alt="Aleksandr Sokurov" class="director-image">
+                    </div>
+                    <div class="director-info">
+                        <h3 class="director-name">
+                            <span class="director-icon">🎨</span>
+                            Aleksandr Sokurov
+                        </h3>
+                        <p class="director-text">Sokurov is known for poetic, artistic films. His famous movie Russian Ark was shot in a single continuous take at the Hermitage Museum. This technical achievement amazed audiences worldwide.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="questions-section">
+                <h2 style="font-size: 1.8rem; color: #6b21a8; margin-bottom: 25px;">❓ Questions</h2>
+
+                <div class="question-item">
+                    <p class="question-text">1. Which director is known as a pioneer of film editing and montage?</p>
+                    <div class="question-options">
+                        <button class="option-btn" data-q="1" data-a="a">A) Andrei Tarkovsky</button>
+                        <button class="option-btn" data-q="1" data-a="b">B) Sergei Eisenstein</button>
+                        <button class="option-btn" data-q="1" data-a="c">C) Nikita Mikhalkov</button>
+                        <button class="option-btn" data-q="1" data-a="d">D) Leonid Gaidai</button>
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <p class="question-text">2. Which director created philosophical films like "Stalker" and "Andrei Rublev"?</p>
+                    <div class="question-options">
+                        <button class="option-btn" data-q="2" data-a="a">A) Eldar Ryazanov</button>
+                        <button class="option-btn" data-q="2" data-a="b">B) Aleksandr Sokurov</button>
+                        <button class="option-btn" data-q="2" data-a="c">C) Andrei Tarkovsky</button>
+                        <button class="option-btn" data-q="2" data-a="d">D) Sergei Eisenstein</button>
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <p class="question-text">3. Which director made the famous comedy "The Irony of Fate"?</p>
+                    <div class="question-options">
+                        <button class="option-btn" data-q="3" data-a="a">A) Leonid Gaidai</button>
+                        <button class="option-btn" data-q="3" data-a="b">B) Eldar Ryazanov</button>
+                        <button class="option-btn" data-q="3" data-a="c">C) Nikita Mikhalkov</button>
+                        <button class="option-btn" data-q="3" data-a="d">D) Aleksandr Sokurov</button>
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <p class="question-text">4. Which director's film won an Academy Award for Best Foreign Language Film?</p>
+                    <div class="question-options">
+                        <button class="option-btn" data-q="4" data-a="a">A) "Burnt by the Sun" by Mikhalkov</button>
+                        <button class="option-btn" data-q="4" data-a="b">B) "The Diamond Arm" by Gaidai</button>
+                        <button class="option-btn" data-q="4" data-a="c">C) "Russian Ark" by Sokurov</button>
+                        <button class="option-btn" data-q="4" data-a="d">D) "Battleship Potemkin" by Eisenstein</button>
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <p class="question-text">5. Which director shot "Russian Ark" in a single continuous take at the Hermitage Museum?</p>
+                    <div class="question-options">
+                        <button class="option-btn" data-q="5" data-a="a">A) Andrei Tarkovsky</button>
+                        <button class="option-btn" data-q="5" data-a="b">B) Sergei Eisenstein</button>
+                        <button class="option-btn" data-q="5" data-a="c">C) Nikita Mikhalkov</button>
+                        <button class="option-btn" data-q="5" data-a="d">D) Aleksandr Sokurov</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="action-btn" id="checkReading">✓ Check Answers</button>
+                    <button class="action-btn secondary" id="resetReading">↻ Reset</button>
+                </div>
+
+                <div class="feedback" id="readingFeedback"></div>
+            </div>
+        </div>
+
+        <!-- Activity 2: Vocabulary Game -->
+        <div class="activity-section" id="activity2">
+            <h2 class="activity-title">
+                <span class="activity-icon">🎯</span>
+                Vocabulary Matching Game
+            </h2>
+            <p class="activity-instruction">
+                Match the film-related vocabulary words with their correct definitions. Click on a word from the left column, then click on its matching definition from the right column.
+            </p>
+
+            <div class="vocab-game-container">
+                <div class="word-pairs">
+                    <div class="word-column" id="leftColumn">
+                        <div class="word-card" data-id="1">🎞 Montage</div>
+                        <div class="word-card" data-id="2">🎬 Director</div>
+                        <div class="word-card" data-id="3">📽 Screenplay</div>
+                        <div class="word-card" data-id="4">🎭 Genre</div>
+                        <div class="word-card" data-id="5">🏆 Award</div>
+                        <div class="word-card" data-id="6">🎪 Premiere</div>
+                    </div>
+                    <div class="word-column" id="rightColumn">
+                        <div class="word-card" data-match="2">A person who controls and supervises the making of a film</div>
+                        <div class="word-card" data-match="1">A technique of editing film by combining separate shots</div>
+                        <div class="word-card" data-match="3">The written text of a film, including dialogue and actions</div>
+                        <div class="word-card" data-match="4">A category or type of film (e.g., comedy, drama, thriller)</div>
+                        <div class="word-card" data-match="5">A prize given for excellence in filmmaking</div>
+                        <div class="word-card" data-match="6">The first public showing of a film</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="action-btn" id="checkVocab">✓ Check Answers</button>
+                <button class="action-btn secondary" id="resetVocab">↻ Reset</button>
+            </div>
+
+            <div class="feedback" id="vocabFeedback"></div>
+        </div>
+
+        <!-- Activity 3: Grammar -->
+        <div class="activity-section" id="activity3">
+            <h2 class="activity-title">
+                <span class="activity-icon">✏️</span>
+                Grammar in Context
+            </h2>
+            <p class="activity-instruction">
+                Complete the sentences with the correct form of the verb in brackets. Use appropriate tenses (Past Simple, Present Perfect, Passive Voice, or Past Continuous).
+            </p>
+
+            <div class="grammar-container">
+                <div class="grammar-card">
+                    <p class="grammar-sentence">1. Eisenstein <span class="grammar-gap">_______</span> (direct) Battleship Potemkin in 1925.</p>
+                    <input type="text" class="grammar-input" data-answer="directed" placeholder="Type your answer">
+                </div>
+
+                <div class="grammar-card">
+                    <p class="grammar-sentence">2. Tarkovsky's films <span class="grammar-gap">_______</span> (consider) masterpieces of world cinema.</p>
+                    <input type="text" class="grammar-input" data-answer="are considered" placeholder="Type your answer">
+                </div>
+
+                <div class="grammar-card">
+                    <p class="grammar-sentence">3. Ryazanov <span class="grammar-gap">_______</span> (make) comedies for over 40 years.</p>
+                    <input type="text" class="grammar-input" data-answer="made" placeholder="Type your answer">
+                </div>
+
+                <div class="grammar-card">
+                    <p class="grammar-sentence">4. Mikhalkov's film <span class="grammar-gap">_______</span> (win) an Academy Award in 1994.</p>
+                    <input type="text" class="grammar-input" data-answer="won" placeholder="Type your answer">
+                </div>
+
+                <div class="grammar-card">
+                    <p class="grammar-sentence">5. Russian Ark <span class="grammar-gap">_______</span> (shoot) in a single continuous take.</p>
+                    <input type="text" class="grammar-input" data-answer="was shot" placeholder="Type your answer">
+                </div>
+
+                <div class="grammar-card">
+                    <p class="grammar-sentence">6. Gaidai's comedies <span class="grammar-gap">_______</span> (watch) by millions of people every year.</p>
+                    <input type="text" class="grammar-input" data-answer="are watched" placeholder="Type your answer">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="action-btn" id="checkGrammar">✓ Check Answers</button>
+                <button class="action-btn secondary" id="resetGrammar">↻ Reset</button>
+            </div>
+
+            <div class="feedback" id="grammarFeedback"></div>
+        </div>
+
+        <!-- Activity 4: Speaking -->
+        <div class="activity-section" id="activity4">
+            <h2 class="activity-title">
+                <span class="activity-icon">🎤</span>
+                Speaking Practice
+            </h2>
+            <p class="activity-instruction">
+                Choose a director and describe their life and work using the prompts provided. Record your speech (2-3 minutes) as if you were giving a presentation.
+            </p>
+
+            <div class="speaking-container">
+                <div class="director-select-card" data-director="eisenstein">
+                    <div class="director-select-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/134483a3b-740b-4f2b-928f-602f280aba52.png" alt="Eisenstein" class="director-select-image">
+                    </div>
+                    <div class="director-select-info">
+                        <h3 class="director-select-name">Sergei Eisenstein</h3>
+                        <p class="director-select-work">🎞 Battleship Potemkin</p>
+                    </div>
+                </div>
+
+                <div class="director-select-card" data-director="tarkovsky">
+                    <div class="director-select-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/168330b65-0d15-4c5f-bfbe-5bb4ae2d8888.png" alt="Tarkovsky" class="director-select-image">
+                    </div>
+                    <div class="director-select-info">
+                        <h3 class="director-select-name">Andrei Tarkovsky</h3>
+                        <p class="director-select-work">🎡 Stalker, Andrei Rublev</p>
+                    </div>
+                </div>
+
+                <div class="director-select-card" data-director="ryazanov">
+                    <div class="director-select-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/1208418fa-fd9d-459b-a378-d9abb789658b.png" alt="Ryazanov" class="director-select-image">
+                    </div>
+                    <div class="director-select-info">
+                        <h3 class="director-select-name">Eldar Ryazanov</h3>
+                        <p class="director-select-work">😂 The Irony of Fate</p>
+                    </div>
+                </div>
+
+                <div class="director-select-card" data-director="gaidai">
+                    <div class="director-select-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/150348c02-fafb-4661-bde0-e44a1cfd3ee3.png" alt="Gaidai" class="director-select-image">
+                    </div>
+                    <div class="director-select-info">
+                        <h3 class="director-select-name">Leonid Gaidai</h3>
+                        <p class="director-select-work">💎 The Diamond Arm</p>
+                    </div>
+                </div>
+
+                <div class="director-select-card" data-director="mikhalkov">
+                    <div class="director-select-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/15b6992a6-33a3-493d-a0fd-78174fbde176.png" alt="Mikhalkov" class="director-select-image">
+                    </div>
+                    <div class="director-select-info">
+                        <h3 class="director-select-name">Nikita Mikhalkov</h3>
+                        <p class="director-select-work">🔥 Burnt by the Sun</p>
+                    </div>
+                </div>
+
+                <div class="director-select-card" data-director="sokurov">
+                    <div class="director-select-image-container">
+                        <img src="https://image.qwenlm.ai/public_source/09592d3d-88ed-4c8c-bb73-4dc6a7a1f6b9/117f785d4-a569-4094-8d23-5a17c82623e8.png" alt="Sokurov" class="director-select-image">
+                    </div>
+                    <div class="director-select-info">
+                        <h3 class="director-select-name">Aleksandr Sokurov</h3>
+                        <p class="director-select-work">🎨 Russian Ark</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="speaking-prompt" id="speakingPrompt">
+                <h3>🎯 Speaking Task</h3>
+                <p style="color: #718096; margin-bottom: 15px; font-size: 1.2rem;">Select a director to see the speaking prompts</p>
+                <ul class="speaking-points" id="speakingPoints">
+                    <li>Click on any director card above</li>
+                    <li>Review the speaking points</li>
+                    <li>Record your presentation (2-3 minutes)</li>
+                </ul>
+                <div class="recording-timer" id="recordingTimer" style="display: none;">00:00</div>
+                <div class="audio-visualizer" id="audioVisualizer" style="display: none;">
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                </div>
+                <button class="record-btn" id="recordBtn" disabled>
+                    <span>🎙️</span>
+                    <span>Start Recording</span>
+                </button>
+                <div class="hint-box" id="recordingStatus" style="display: none;">
+                    <strong>Recording in progress...</strong> Speak clearly and try to cover all the points. Click "Stop Recording" when finished.
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="action-btn" id="submitSpeaking" disabled>✓ Submit Recording</button>
+            </div>
+
+            <div class="feedback" id="speakingFeedback"></div>
+        </div>
+
+        <!-- Activity 5: Writing -->
+        <div class="activity-section" id="activity5">
+            <h2 class="activity-title">
+                <span class="activity-icon">📝</span>
+                Writing Task
+            </h2>
+            <p class="activity-instruction">
+                Write an essay about a Russian director of your choice. This task simulates the EGE writing section (Task 38).
+            </p>
+
+            <div class="writing-container">
+                <div class="writing-prompt">
+                    <h3>📋 Essay Task</h3>
+                    <p style="color: #4a5568; margin-bottom: 25px; line-height: 1.7; font-size: 1.25rem;">
+                        <strong>Topic:</strong> "Russian directors have made significant contributions to world cinema. Choose one famous Russian director and write an essay explaining their importance and why their films continue to be relevant today."
+                    </p>
+
+                    <div class="writing-requirements">
+                        <h4>📏 Requirements:</h4>
+                        <ul>
+                            <li>Word count: 200-250 words</li>
+                            <li>Include an introduction with a clear thesis statement</li>
+                            <li>Write 2-3 body paragraphs with supporting details</li>
+                            <li>Include a conclusion that summarizes your main points</li>
+                            <li>Use appropriate linking words and varied vocabulary</li>
+                            <li>Check your grammar and spelling</li>
+                        </ul>
+                    </div>
+
+                    <div class="writing-requirements">
+                        <h4>🎬 Useful Vocabulary:</h4>
+                        <ul>
+                            <li>masterpiece, cinematography, screenplay, director</li>
+                            <li>cinematic heritage, artistic vision, cultural significance</li>
+                            <li>emotionally powerful, visually stunning, critically acclaimed</li>
+                            <li>left a lasting legacy, influenced generations of filmmakers</li>
+                        </ul>
+                    </div>
+
+                    <div class="writing-requirements">
+                        <h4>🔗 Linking Words:</h4>
+                        <ul>
+                            <li>Furthermore, Moreover, In addition, However</li>
+                            <li>Consequently, Therefore, As a result, In conclusion</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <textarea class="writing-textarea" id="essayText" placeholder="Start writing your essay here... Begin with an introduction about the director you have chosen."></textarea>
+                    <div class="word-counter" id="wordCounter">
+                        Words: <span id="wordCount">0</span> / 250
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="action-btn" id="checkWriting">✓ Check Essay</button>
+                <button class="action-btn secondary" id="resetWriting">↻ Reset</button>
+            </div>
+
+            <div class="feedback" id="writingFeedback"></div>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="modal-overlay" id="resultsModal">
+            <div class="modal-content">
+                <div class="modal-icon">🏆</div>
+                <h2 class="modal-title">Lesson Complete!</h2>
+                <div class="modal-score" id="finalScore">85/100</div>
+                
+                <div class="modal-stats">
+                    <div class="modal-stat">
+                        <div class="modal-stat-value" id="stat1">0</div>
+                        <div class="modal-stat-label">Reading</div>
+                    </div>
+                    <div class="modal-stat">
+                        <div class="modal-stat-value" id="stat2">0</div>
+                        <div class="modal-stat-label">Vocab</div>
+                    </div>
+                    <div class="modal-stat">
+                        <div class="modal-stat-value" id="stat3">0</div>
+                        <div class="modal-stat-label">Grammar</div>
+                    </div>
+                    <div class="modal-stat">
+                        <div class="modal-stat-value" id="stat4">0</div>
+                        <div class="modal-stat-label">Speaking</div>
+                    </div>
+                    <div class="modal-stat">
+                        <div class="modal-stat-value" id="stat5">0</div>
+                        <div class="modal-stat-label">Writing</div>
+                    </div>
+                </div>
+
+                <p class="modal-message" id="finalMessage">Excellent work! You've completed all activities and demonstrated strong understanding of Russian directors and cinema.</p>
+                <button class="restart-btn" id="restartLesson">🔄 Restart Lesson</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let totalScore = 0;
+        let activityScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        let selectedMatch = null;
+        let matches = {};
+        let selectedDirector = null;
+        let isRecording = false;
+        let recordingTime = 0;
+        let recordingInterval = null;
+        let readingAnswered = false;
+
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const activityId = btn.dataset.activity;
+                
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                document.querySelectorAll('.activity-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(`activity${activityId}`).classList.add('active');
+            });
+        });
+
+        // Activity 1: Reading
+        const readingAnswers = {
+            1: 'b',
+            2: 'c',
+            3: 'b',
+            4: 'a',
+            5: 'd'
+        };
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (readingAnswered) return;
+                const q = btn.dataset.q;
+                document.querySelectorAll(`.option-btn[data-q="${q}"]`).forEach(b => {
+                    b.classList.remove('selected');
+                });
+                btn.classList.add('selected');
+            });
+        });
+
+        document.getElementById('checkReading').addEventListener('click', () => {
+            if (readingAnswered) return;
+            readingAnswered = true;
+
+            let correct = 0;
+            const total = 5;
+            
+            for (let q = 1; q <= total; q++) {
+                const selected = document.querySelector(`.option-btn[data-q="${q}"].selected`);
+                const allOptions = document.querySelectorAll(`.option-btn[data-q="${q}"]`);
+                
+                allOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (opt.dataset.a === readingAnswers[q]) {
+                        opt.classList.add('correct');
+                    } else if (opt.classList.contains('selected') && opt.dataset.a !== readingAnswers[q]) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                if (selected && selected.dataset.a === readingAnswers[q]) {
+                    correct++;
+                }
+            }
+            
+            const score = Math.round((correct / total) * 20);
+            activityScores[1] = score;
+            updateTotalScore();
+            
+            const feedback = document.getElementById('readingFeedback');
+            if (correct === total) {
+                feedback.className = 'feedback success';
+                feedback.textContent = `Excellent! All ${correct} answers are correct. +${score} points`;
+            } else if (correct >= 3) {
+                feedback.className = 'feedback info';
+                feedback.textContent = `${correct} out of ${total} correct. Good effort! +${score} points`;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `${correct} out of ${total} correct. Review the text and try again!`;
+            }
+
+            if (Object.values(activityScores).every(s => s > 0)) {
+                setTimeout(() => {
+                    showResultsModal();
+                }, 1500);
+            }
+        });
+
+        document.getElementById('resetReading').addEventListener('click', () => {
+            readingAnswered = false;
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+            });
+            document.getElementById('readingFeedback').style.display = 'none';
+        });
+
+        // Activity 2: Vocabulary Matching
+        const leftItems = document.querySelectorAll('#leftColumn .word-card');
+        const rightItems = document.querySelectorAll('#rightColumn .word-card');
+
+        leftItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (item.classList.contains('matched')) return;
+                
+                leftItems.forEach(i => i.classList.remove('selected'));
+                item.classList.add('selected');
+                selectedMatch = { type: 'left', id: item.dataset.id, element: item };
+            });
+        });
+
+        rightItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (item.classList.contains('matched')) return;
+                
+                if (selectedMatch && selectedMatch.type === 'left') {
+                    const matchId = selectedMatch.id;
+                    const correctMatch = item.dataset.match;
+                    
+                    if (matchId === correctMatch) {
+                        selectedMatch.element.classList.add('matched');
+                        item.classList.add('matched');
+                        matches[matchId] = true;
+                        selectedMatch = null;
+                        leftItems.forEach(i => i.classList.remove('selected'));
+                    } else {
+                        item.classList.add('incorrect');
+                        setTimeout(() => item.classList.remove('incorrect'), 500);
+                    }
+                }
+            });
+        });
+
+        document.getElementById('checkVocab').addEventListener('click', () => {
+            const totalMatches = 6;
+            const correctMatches = Object.keys(matches).length;
+            const score = Math.round((correctMatches / totalMatches) * 20);
+            activityScores[2] = score;
+            updateTotalScore();
+            
+            const feedback = document.getElementById('vocabFeedback');
+            if (correctMatches === totalMatches) {
+                feedback.className = 'feedback success';
+                feedback.textContent = `Perfect! All ${correctMatches} matches are correct. +${score} points`;
+            } else if (correctMatches >= 4) {
+                feedback.className = 'feedback info';
+                feedback.textContent = `Good job! ${correctMatches} out of ${totalMatches} correct. +${score} points`;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `${correctMatches} out of ${totalMatches} correct. Try again to improve your score!`;
+            }
+        });
+
+        document.getElementById('resetVocab').addEventListener('click', () => {
+            leftItems.forEach(card => {
+                card.classList.remove('selected', 'matched');
+            });
+            rightItems.forEach(card => {
+                card.classList.remove('selected', 'matched', 'incorrect');
+            });
+            matches = {};
+            selectedMatch = null;
+            document.getElementById('vocabFeedback').style.display = 'none';
+        });
+
+        // Activity 3: Grammar
+        document.getElementById('checkGrammar').addEventListener('click', () => {
+            const inputs = document.querySelectorAll('.grammar-input');
+            let correct = 0;
+            const total = inputs.length;
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                input.classList.remove('correct', 'incorrect');
+                if (userAnswer === correctAnswer) {
+                    input.classList.add('correct');
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                }
+            });
+            
+            const score = Math.round((correct / total) * 20);
+            activityScores[3] = score;
+            updateTotalScore();
+            
+            const feedback = document.getElementById('grammarFeedback');
+            if (correct === total) {
+                feedback.className = 'feedback success';
+                feedback.textContent = `Perfect grammar! All ${correct} sentences are correct. +${score} points`;
+            } else if (correct >= 4) {
+                feedback.className = 'feedback info';
+                feedback.textContent = `${correct} out of ${total} correct. Great work! +${score} points`;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `${correct} out of ${total} correct. Review the incorrect answers and try again!`;
+            }
+        });
+
+        document.getElementById('resetGrammar').addEventListener('click', () => {
+            document.querySelectorAll('.grammar-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('grammarFeedback').style.display = 'none';
+        });
+
+        // Activity 4: Speaking
+        const speakingPrompts = {
+            eisenstein: {
+                title: 'Sergei Eisenstein',
+                points: [
+                    'Explain why Eisenstein is considered a pioneer of cinema',
+                    'Describe his revolutionary montage technique',
+                    'Discuss the impact of "Battleship Potemkin"',
+                    'Share his influence on modern filmmakers'
+                ]
+            },
+            tarkovsky: {
+                title: 'Andrei Tarkovsky',
+                points: [
+                    'Describe Tarkovsky\'s unique philosophical style',
+                    'Explain the themes in his films (spirituality, memory)',
+                    'Discuss his most famous works',
+                    'Share why his films are considered masterpieces'
+                ]
+            },
+            ryazanov: {
+                title: 'Eldar Ryazanov',
+                points: [
+                    'Explain why Ryazanov\'s comedies are so beloved',
+                    'Describe "The Irony of Fate" and its cultural significance',
+                    'Discuss his contribution to Soviet comedy',
+                    'Share why people still watch his films today'
+                ]
+            },
+            gaidai: {
+                title: 'Leonid Gaidai',
+                points: [
+                    'Describe Gaidai\'s comedy style',
+                    'Explain why his films became so popular',
+                    'Discuss iconic characters and quotes from his movies',
+                    'Share which of his films you would recommend'
+                ]
+            },
+            mikhalkov: {
+                title: 'Nikita Mikhalkov',
+                points: [
+                    'Describe Mikhalkov\'s career as director and actor',
+                    'Explain the significance of "Burnt by the Sun"',
+                    'Discuss his Academy Award win',
+                    'Share his contribution to Russian cinema'
+                ]
+            },
+            sokurov: {
+                title: 'Aleksandr Sokurov',
+                points: [
+                    'Explain Sokurov\'s artistic and poetic style',
+                    'Describe the technical achievement of "Russian Ark"',
+                    'Discuss the single continuous take technique',
+                    'Share why this film amazed audiences worldwide'
+                ]
+            }
+        };
+
+        document.querySelectorAll('.director-select-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.director-select-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedDirector = card.dataset.director;
+                
+                const prompt = speakingPrompts[selectedDirector];
+                document.getElementById('speakingPoints').innerHTML = prompt.points.map(p => `<li>${p}</li>`).join('');
+                document.querySelector('#speakingPrompt h3').textContent = `🎯 ${prompt.title}`;
+                document.getElementById('recordBtn').disabled = false;
+            });
+        });
+
+        document.getElementById('recordBtn').addEventListener('click', () => {
+            const btn = document.getElementById('recordBtn');
+            const status = document.getElementById('recordingStatus');
+            const timer = document.getElementById('recordingTimer');
+            const visualizer = document.getElementById('audioVisualizer');
+            
+            if (!isRecording) {
+                isRecording = true;
+                btn.classList.add('recording');
+                btn.innerHTML = '<span>⏹️</span><span>Stop Recording</span>';
+                status.style.display = 'block';
+                timer.style.display = 'block';
+                visualizer.style.display = 'flex';
+                recordingTime = 0;
+                
+                recordingInterval = setInterval(() => {
+                    if (!isRecording) {
+                        clearInterval(recordingInterval);
+                        return;
+                    }
+                    recordingTime++;
+                    const mins = Math.floor(recordingTime / 60);
+                    const secs = recordingTime % 60;
+                    timer.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                }, 1000);
+            } else {
+                isRecording = false;
+                btn.classList.remove('recording');
+                btn.innerHTML = '<span>✓</span><span>Recording Complete</span>';
+                status.style.display = 'none';
+                visualizer.style.display = 'none';
+                document.getElementById('submitSpeaking').disabled = false;
+            }
+        });
+
+        document.getElementById('submitSpeaking').addEventListener('click', () => {
+            activityScores[4] = 20;
+            updateTotalScore();
+            
+            const feedback = document.getElementById('speakingFeedback');
+            feedback.className = 'feedback success';
+            feedback.textContent = 'Great job! Your speaking task has been submitted. +20 points';
+            document.getElementById('submitSpeaking').disabled = true;
+        });
+
+        // Activity 5: Writing
+        const essayTextarea = document.getElementById('essayText');
+        const wordCountSpan = document.getElementById('wordCount');
+        const wordCounter = document.getElementById('wordCounter');
+
+        essayTextarea.addEventListener('input', () => {
+            const text = essayTextarea.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            wordCountSpan.textContent = words;
+            
+            wordCounter.classList.remove('warning', 'good');
+            if (words < 200) {
+                wordCounter.classList.add('warning');
+            } else if (words >= 200 && words <= 250) {
+                wordCounter.classList.add('good');
+            } else if (words > 250) {
+                wordCounter.classList.add('warning');
+            }
+        });
+
+        document.getElementById('checkWriting').addEventListener('click', () => {
+            const text = essayTextarea.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            
+            let score = 0;
+            let feedbackText = '';
+            
+            if (words < 150) {
+                score = 5;
+                feedbackText = 'Your essay is too short. Please write at least 200 words.';
+            } else if (words >= 200 && words <= 250) {
+                score = 20;
+                feedbackText = 'Excellent! Your essay meets the word count requirement. +20 points';
+            } else if (words > 250) {
+                score = 15;
+                feedbackText = 'Your essay is a bit long. Try to stay within 200-250 words. +15 points';
+            } else {
+                score = 10;
+                feedbackText = 'Good effort! Try to reach the 200-word minimum. +10 points';
+            }
+            
+            const hasIntro = text.toLowerCase().includes('in conclusion') || text.toLowerCase().includes('to sum up') || text.toLowerCase().includes('overall');
+            const hasLinking = text.toLowerCase().includes('however') || text.toLowerCase().includes('moreover') || text.toLowerCase().includes('furthermore');
+            const hasDirector = Object.keys(speakingPrompts).some(key => text.toLowerCase().includes(key));
+            
+            if (hasIntro && hasLinking && hasDirector && words >= 200) {
+                score = 20;
+                feedbackText = 'Outstanding! Your essay includes all required elements. +20 points';
+            }
+            
+            activityScores[5] = score;
+            updateTotalScore();
+            
+            const feedback = document.getElementById('writingFeedback');
+            feedback.className = 'feedback success';
+            feedback.textContent = feedbackText;
+            
+            if (Object.values(activityScores).every(s => s > 0)) {
+                setTimeout(() => {
+                    showResultsModal();
+                }, 1500);
+            }
+        });
+
+        document.getElementById('resetWriting').addEventListener('click', () => {
+            essayTextarea.value = '';
+            wordCountSpan.textContent = '0';
+            wordCounter.classList.remove('warning', 'good');
+            document.getElementById('writingFeedback').style.display = 'none';
+        });
+
+        // Update total score
+        function updateTotalScore() {
+            totalScore = Object.values(activityScores).reduce((a, b) => a + b, 0);
+            document.getElementById('totalScore').textContent = totalScore;
+            document.getElementById('progressFill').style.width = `${totalScore}%`;
+        }
+
+        // Show results modal
+        function showResultsModal() {
+            const modal = document.getElementById('resultsModal');
+            const finalScore = document.getElementById('finalScore');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            finalScore.textContent = `${totalScore}/100`;
+            
+            document.getElementById('stat1').textContent = activityScores[1];
+            document.getElementById('stat2').textContent = activityScores[2];
+            document.getElementById('stat3').textContent = activityScores[3];
+            document.getElementById('stat4').textContent = activityScores[4];
+            document.getElementById('stat5').textContent = activityScores[5];
+            
+            if (totalScore >= 90) {
+                finalMessage.textContent = 'Outstanding! You have mastered the topic of Russian directors. Excellent preparation for the EGE exam!';
+            } else if (totalScore >= 70) {
+                finalMessage.textContent = 'Great work! You have a strong understanding of Russian directors and cinema. Keep practicing!';
+            } else if (totalScore >= 50) {
+                finalMessage.textContent = 'Good effort! Review the activities where you lost points and try again to improve your score.';
+            } else {
+                finalMessage.textContent = 'Keep practicing! Review the lesson materials about Russian directors and try the activities again.';
+            }
+            
+            modal.classList.add('active');
+        }
+
+        document.getElementById('restartLesson').addEventListener('click', () => {
+            totalScore = 0;
+            activityScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            updateTotalScore();
+            
+            document.getElementById('resultsModal').classList.remove('active');
+            document.querySelectorAll('.feedback').forEach(f => f.style.display = 'none');
+            
+            document.getElementById('resetReading').click();
+            document.getElementById('resetVocab').click();
+            document.getElementById('resetGrammar').click();
+            document.getElementById('resetWriting').click();
+            
+            document.querySelectorAll('.director-select-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('recordBtn').disabled = true;
+            document.getElementById('submitSpeaking').disabled = true;
+            document.getElementById('speakingFeedback').style.display = 'none';
+            document.getElementById('recordingTimer').style.display = 'none';
+            document.getElementById('audioVisualizer').style.display = 'none';
+            
+            document.querySelector('.nav-btn[data-activity="1"]').click();
+        });
+
+        // Initialize
+        updateTotalScore();
+    </script>
+</body>
+</html>
+
